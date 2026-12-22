@@ -3,6 +3,7 @@ package catalog
 import (
 	"errors"
 	"fmt"
+	"strings"
 )
 
 var (
@@ -75,4 +76,17 @@ func (c *Catalog) Rename(id int, title string) error {
 	c.books[i].Title = title
 
 	return nil
+}
+
+func (c *Catalog) Search(q string) []Book {
+	result := []Book{}
+	q = strings.ToLower(q)
+
+	for _, b := range c.books {
+		if strings.Contains(strings.ToLower(b.Title), q) {
+			result = append(result, b)
+		}
+	}
+
+	return result
 }
