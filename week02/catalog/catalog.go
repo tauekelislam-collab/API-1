@@ -108,3 +108,7 @@ func (c *Catalog) Remove(id int) error {
 
 	return nil
 }
+
+func (c *Catalog) Len() int {
+	return len(c.books)
+}
