@@ -90,3 +90,21 @@ func (c *Catalog) Search(q string) []Book {
 
 	return result
 }
+
+func (c *Catalog) Remove(id int) error {
+	i, ok := c.byID[id]
+
+	if !ok {
+		return fmt.Errorf("remove %d: %w", id, ErrNotFound)
+	}
+
+	c.books = append(c.books[:i], c.books[i+1:]...)
+
+	delete(c.byID, id)
+
+	for j := i; j < len(c.books); j++ {
+		c.byID[c.books[j].ID] = j
+	}
+
+	return nil
+}
